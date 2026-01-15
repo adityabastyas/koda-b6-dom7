@@ -1,4 +1,6 @@
 const url = "https://rickandmortyapi.com/api/character";
+const grid = document.getElementById("grid");
+const search = document.getElementById("search");
 
 const rickMorty = async () => {
   try {
@@ -7,7 +9,6 @@ const rickMorty = async () => {
       throw new Error("gagal mengambil data");
     }
     const data = await res.json();
-    const grid = document.getElementById("grid");
 
     data.results.forEach((item) => {
       const container = document.createElement("div");
@@ -25,3 +26,20 @@ const rickMorty = async () => {
 };
 
 rickMorty();
+
+search.addEventListener("input", () => {
+  const inputUser = search.value.toLowerCase();
+
+  const allGrid = grid.children;
+
+  for (let i = 0; i < allGrid.length; i++) {
+    const card = allGrid[i];
+    const name = card.querySelector("p").textContent.toLowerCase();
+
+    if (name.includes(inputUser)) {
+      card.style.display = "block";
+    } else {
+      card.style.display = "none";
+    }
+  }
+});
